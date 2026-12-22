@@ -35,6 +35,8 @@
     .grande { font-size: clamp(19px, 2vw, 23px); line-height: 1.4; margin-top: 20px; }
     .boton { display: inline-block; margin-top: 30px; padding: 15px 28px; border-radius: 99px; background: var(--morado); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; }
     .boton:hover { background: #6a48f5; }
+    .borde { background: none; box-shadow: inset 0 0 0 2px var(--morado); margin: 14px 0 0 6px; }
+    @media (max-width: 560px) { .borde { margin-left: 0; } }
 
     .inicio { background: #0b1030; padding-top: 22px; }
     .barra { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
@@ -157,7 +159,8 @@
       <div class="dentro">
         <div id="palabra"><h2>Pa'labra</h2><p class="grande">Un diccionario de español. Todavía se está haciendo.</p></div>
         <div id="contacto" style="margin-top:clamp(56px,8vw,96px)"><h2>¿Una idea o un problema?</h2><p class="grande">Beltec Software es un desarrollador independiente en Colombia. Escribe y te respondo.</p>
-        <a class="boton" href="mailto:contacto@beltec.me">contacto@beltec.me</a></div>
+        <a class="boton" href="mailto:contacto@beltec.me">contacto@beltec.me</a>
+        <a class="boton borde" href="https://www.instagram.com/beltec_apps/" rel="me">Instagram: @beltec_apps</a></div>
       </div>
     </section>
   </main>
