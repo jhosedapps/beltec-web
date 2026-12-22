@@ -3,40 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beltec Software</title>
-  <meta name="description" content="Beltec Software: apps hechas en Colombia, gratis para leer, aprender y crear.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <title>Beltec Software · Apps gratis hechas en Colombia</title>
+  <meta name="description" content="Beltec Software hace apps gratis desde Colombia: Pa'leer, para leer cómics y libros, y Mi Kit, herramientas para PDF, hoja de vida, fotos y más.">
+  <meta name="theme-color" content="#7c5cff">
+  <link rel="canonical" href="https://beltec.me/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beltec.me/">
+  <meta property="og:title" content="Beltec · Apps gratis hechas en Colombia">
+  <meta property="og:description" content="Pa'leer, para leer cómics y libros. Mi Kit, herramientas para el día a día.">
+  <meta property="og:image" content="https://beltec.me/img/compartir.png">
+  <meta property="og:locale" content="es_CO">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { --bg: #0a0a0f; --accent: #7c5cff; --text: #f1f0f7; --muted: #9a98ab; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      background: radial-gradient(ellipse at top, rgba(124,92,255,.18), transparent 60%), var(--bg);
-      color: var(--text); font-family: 'Outfit', system-ui, sans-serif; padding: 2rem;
+    @font-face { font-family: Outfit; src: url(fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --negro: #0a0a0f; --morado: #7c5cff; --lila: #cfc4ff; --blanco: #fff; color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--negro); color: var(--blanco); font: 400 18px/1.5 Outfit, system-ui, sans-serif; overflow-x: clip; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 8px; }
+    img { display: block; max-width: 100%; }
+    .banda { padding: clamp(56px, 8vw, 112px) max(6vw, 20px); }
+    .dentro { max-width: 1120px; margin: 0 auto; }
+    h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+    h1 { font-size: clamp(46px, 7vw, 88px); }
+    h2 { font-size: clamp(42px, 5.6vw, 72px); }
+    p { max-width: 34em; text-wrap: pretty; }
+    .grande { font-size: clamp(19px, 2vw, 23px); line-height: 1.4; margin-top: 20px; }
+    .boton { display: inline-block; margin-top: 30px; padding: 15px 28px; border-radius: 99px; background: var(--morado); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; }
+    .boton:hover { background: #6a48f5; }
+
+    .inicio { background: var(--morado); padding-top: 22px; }
+    .barra { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .marca { font-weight: 800; font-size: 25px; letter-spacing: -.03em; text-decoration: none; }
+    .barra nav { display: flex; gap: 26px; font-weight: 600; }
+    .barra nav a { text-decoration: none; padding: 10px 0; }
+    .barra nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .portada { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: clamp(36px, 6vw, 90px); align-items: center; margin-top: clamp(36px, 5vw, 64px); }
+
+    /* La B: cada pieza es una app */
+    .b { display: grid; grid-template-columns: 30fr 65fr; grid-template-rows: 28.4fr 28.6fr; gap: 3.4%; aspect-ratio: 53 / 60; color: var(--negro); }
+    .b a { text-decoration: none; display: flex; flex-direction: column; justify-content: center; padding-left: 13%; line-height: 1.2; transition: translate .2s; }
+    .b a:hover { translate: 6px 0; }
+    .b strong { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.035em; }
+    .b span { font-size: 17px; font-weight: 500; }
+    .b .uno { background: #fff; border-radius: 14px 49% 49% 14px / 14px 50% 50% 14px; margin-right: 8%; }
+    .b .dos { background: var(--lila); border-radius: 14px 45% 45% 14px / 14px 50% 50% 14px; grid-column: 2; }
+    .b .tres { background: var(--negro); color: #fff; border-radius: 14px; grid-row: 1 / 3; padding: 0; align-items: center; }
+    .b .tres div { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+    .b .tres:hover { translate: 0 -6px; }
+
+    .paleer .dentro { display: grid; grid-template-columns: 1fr minmax(0, 330px); gap: clamp(36px, 7vw, 100px); align-items: center; }
+    .cel { border: 9px solid #23222f; border-radius: 44px; overflow: hidden; aspect-ratio: 390 / 780; }
+    .cel img { width: 100%; height: auto; }
+    .datos { list-style: none; padding: 0; margin-top: 28px; }
+    .datos li { padding: 13px 0; border-top: 1px solid #2b2a3a; max-width: 34em; }
+    .libros { display: flex; gap: 14px; margin-top: 34px; overflow-x: auto; scrollbar-width: none; }
+    .libros img { width: 104px; height: 156px; flex: none; border-radius: 10px; }
+    .credito { font-size: 14px; color: #a3a1b4; margin-top: 16px; }
+
+    .mikit { background: var(--lila); color: var(--negro); }
+    .kit { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); column-gap: 48px; }
+    .kit a { display: block; height: 100%; padding: 18px 0; border-top: 2px solid #0a0a0f2e; text-decoration: none; line-height: 1.35; }
+    .kit strong { display: block; font-size: 24px; letter-spacing: -.02em; }
+    .kit a:hover { border-color: var(--negro); }
+    .kit a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+    .mikit .boton { background: var(--negro); }
+
+    .pie { background: var(--negro); }
+    .pie .grande { color: #cfcddc; }
+    footer { padding: 28px max(6vw, 20px) 40px; border-top: 1px solid #23222f; }
+    footer .dentro { display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: space-between; font-size: 16px; color: #b8b6c8; }
+    footer a { display: inline-block; padding: 8px 0; }
+
+    @media (max-width: 820px) {
+      .portada, .paleer .dentro { grid-template-columns: 1fr; }
+      .b { width: 100%; max-width: 400px; }
+      .cel { width: min(100%, 300px); }
+      .barra nav { gap: 18px; font-size: 16px; }
     }
-    .logo {
-      width: 72px; height: 72px; border-radius: 20px; margin-bottom: 1.5rem;
-      background: var(--accent); display: grid; place-items: center;
-      font-size: 2.2rem; font-weight: 800; box-shadow: 0 12px 40px rgba(124,92,255,.45);
-    }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; }
-    h1 span { color: var(--accent); }
-    p { color: var(--muted); font-size: 1.15rem; max-width: 32rem; margin-top: .8rem; line-height: 1.5; }
-    .badge {
-      margin-top: 2rem; padding: .6rem 1.2rem; border-radius: 999px;
-      border: 1px solid rgba(124,92,255,.5); color: var(--text); font-weight: 600;
-    }
-    footer { position: fixed; bottom: 1.2rem; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 430px) { .barra nav a:last-child { display: none; } .b span { font-size: 15px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .b a { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="logo">B</div>
-  <h1>Beltec <span>Software</span></h1>
-  <p>Apps hechas en Colombia para leer, aprender y crear. Gratis para todos.</p>
-  <div class="badge">Próximamente</div>
-  <footer>© 2026 Beltec Software</footer>
+  <header class="banda inicio">
+    <div class="dentro">
+      <div class="barra">
+        <a class="marca" href="/">Beltec</a>
+        <nav aria-label="Apps"><a href="#paleer">Pa'leer</a><a href="#mikit">Mi Kit</a><a href="#contacto">Contacto</a></nav>
+      </div>
+      <div class="portada">
+        <div>
+          <h1>Apps gratis hechas en Colombia</h1>
+          <p class="grande">Una para leer, otra para resolver las vueltas del día a día y una más en camino.</p>
+        </div>
+        <div class="b">
+          <a class="tres" href="#palabra"><div><strong>Pa'labra</strong> <span>en camino</span></div></a>
+          <a class="uno" href="#paleer"><strong>Pa'leer</strong><span>Cómics y libros</span></a>
+          <a class="dos" href="#mikit"><strong>Mi Kit</strong><span>PDF, hoja de vida y más</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="banda paleer" id="paleer">
+      <div class="dentro">
+        <div>
+          <h2>Pa'leer</h2>
+          <p class="grande">Cómics y clásicos en español, gratis y sin pagar por capítulos.</p>
+          <ul class="datos">
+            <li>Un catálogo legal: obras de dominio público y cómics con licencia libre.</li>
+            <li>También abre tus PDF, EPUB, manga en CBZ e imágenes. Tus archivos se quedan en tu dispositivo.</li>
+            <li>Diccionario, subrayado con notas y lectura en voz alta.</li>
+          </ul>
+          <a class="boton" href="https://leer.beltec.me">Empezar a leer</a>
+          <div class="libros">
+            <img src="img/la-voragine.webp" width="360" height="540" alt="La vorágine, de José Eustasio Rivera">
+            <img src="img/wuffle.webp" width="360" height="540" alt="Wuffle, el lobo bueno, de Piti Yindee">
+            <img src="img/maria.webp" width="360" height="540" alt="María, de Jorge Isaacs">
+            <img src="img/little-nemo.webp" width="360" height="540" alt="Little Nemo, de Winsor McCay">
+            <img src="img/isla-del-tesoro.webp" width="360" height="540" alt="La isla del tesoro, de Robert Louis Stevenson">
+            <img src="img/niebla.webp" width="360" height="540" alt="Niebla, de Miguel de Unamuno">
+          </div>
+          <p class="credito">Portadas con arte de dominio público de Gustave Doré, Winsor McCay, Howard Pyle y Caspar David Friedrich. Wuffle es de Piti Yindee (CC0).</p>
+        </div>
+        <div class="cel"><img src="img/lector.webp" width="640" height="1385" alt="Pa'leer en un celular, con dos viñetas del cómic Wuffle"></div>
+      </div>
+    </section>
+
+    <section class="banda mikit" id="mikit">
+      <div class="dentro">
+        <h2>Mi Kit</h2>
+        <p class="grande">Herramientas para el día a día que funcionan en el navegador, sin instalar nada. Las funciones principales son gratis.</p>
+        <ul class="kit">
+          <li><a href="https://cv.mi-kit.app/"><strong>Hoja de Vida</strong>Hojas de vida con formato profesional, en PDF.</a></li>
+          <li><a href="https://pdf.mi-kit.app/"><strong>PDF</strong>Une, organiza y crea PDF.</a></li>
+          <li><a href="https://foto.mi-kit.app/"><strong>Foto Documento</strong>Fotos con medidas para cédula, pasaporte y visa.</a></li>
+          <li><a href="https://imagen.mi-kit.app/"><strong>Imagen</strong>Quita fondos, copia texto de fotos y arma catálogos.</a></li>
+          <li><a href="https://audio.mi-kit.app/"><strong>Audio</strong>Pasa notas de voz a MP3, recorta y une audios.</a></li>
+          <li><a href="https://lector.mi-kit.app/"><strong>Lector PDF</strong>Lee PDF sin internet y busca palabras.</a></li>
+          <li><a href="https://estudiante.mi-kit.app/"><strong>Estudiante</strong>Calcula la nota que necesitas y arma tu horario.</a></li>
+          <li><a href="https://ventas.mi-kit.app/"><strong>Ventas</strong>Registra ventas e inventario y genera comprobantes.</a></li>
+          <li><a href="https://caja.mi-kit.app/"><strong>Caja</strong>Lleva la caja menor de tu negocio.</a></li>
+          <li><a href="https://oficina.mi-kit.app/"><strong>Oficina</strong>Informes fotográficos para contratos y obras.</a></li>
+          <li><a href="https://sst.mi-kit.app/"><strong>SST</strong>Preoperacionales de moto, carro o camioneta.</a></li>
+        </ul>
+        <a class="boton" href="https://mi-kit.app">Ver Mi Kit</a>
+      </div>
+    </section>
+
+    <section class="banda pie">
+      <div class="dentro">
+        <div id="palabra"><h2>Pa'labra</h2><p class="grande">Un diccionario de español. Todavía se está haciendo.</p></div>
+        <div id="contacto" style="margin-top:clamp(56px,8vw,96px)"><h2>¿Una idea o un problema?</h2><p class="grande">Beltec Software es un desarrollador independiente en Colombia. Escribe y te respondo.</p>
+        <a class="boton" href="mailto:contacto@beltec.me">contacto@beltec.me</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="dentro"><span>© 2026 Beltec Software</span><a href="paleer/privacidad.html">Política de privacidad de Pa'leer</a></div></footer>
 </body>
 </html>
