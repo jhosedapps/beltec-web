@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://beltec.me/">
-  <meta property="og:title" content="Beltec · Apps gratis hechas en Colombia">
+  <meta property="og:title" content="Beltec Software · Apps gratis hechas en Colombia">
   <meta property="og:description" content="Pa'leer, para leer cómics y libros. Mi Kit, herramientas para el día a día.">
   <meta property="og:image" content="https://beltec.me/img/compartir.png">
   <meta property="og:locale" content="es_CO">
@@ -80,7 +80,8 @@
       .portada, .paleer .dentro { grid-template-columns: 1fr; }
       .cinta { width: 200px; order: -1; justify-self: start; }
       .cel { width: min(100%, 300px); }
-      .barra nav { gap: 18px; font-size: 16px; }
+      .barra nav { gap: 16px; font-size: 16px; white-space: nowrap; }
+      .marca { font-size: 20px; line-height: 1.05; }
     }
     @media (max-width: 430px) { .barra nav a:last-child { display: none; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -90,7 +91,7 @@
   <header class="banda inicio">
     <div class="dentro">
       <div class="barra">
-        <a class="marca" href="/"><img src="img/cinta.svg" width="26" height="32" alt="">Beltec</a>
+        <a class="marca" href="/"><img src="img/cinta.svg" width="26" height="32" alt="">Beltec Software</a>
         <nav aria-label="Apps"><a href="#paleer">Pa'leer</a><a href="#mikit">Mi Kit</a><a href="#contacto">Contacto</a></nav>
       </div>
       <div class="portada">
@@ -160,7 +161,8 @@
         <div id="palabra"><h2>Pa'labra</h2><p class="grande">Un diccionario de español. Todavía se está haciendo.</p></div>
         <div id="contacto" style="margin-top:clamp(56px,8vw,96px)"><h2>¿Una idea o un problema?</h2><p class="grande">Beltec Software es un desarrollador independiente en Colombia. Escribe y te respondo.</p>
         <a class="boton" href="mailto:contacto@beltec.me">contacto@beltec.me</a>
-        <a class="boton borde" href="https://www.instagram.com/beltec_apps/" rel="me">Instagram: @beltec_apps</a></div>
+        <a class="boton borde" href="https://www.instagram.com/beltec_apps/" rel="me">Instagram: @beltec_apps</a>
+        <a class="boton borde" href="https://www.tiktok.com/@beltec_apps" rel="me">TikTok: @beltec_apps</a></div>
       </div>
     </section>
   </main>
