@@ -1,0 +1,8 @@
+@font-face{font-family:Outfit;src:url(/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--f:#fff;--t:#1b2033;--s:#5a6078;--a:#2457d6;--l:#e6e8f0}
+@media(prefers-color-scheme:dark){:root{--f:#0b1030;--t:#eef0fb;--s:#aab0cf;--a:#8fb4ff;--l:#252c57}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:18px/1.65 Outfit,system-ui,sans-serif}
+header,main,footer{max-width:700px;margin:auto;padding:20px}header{display:flex;gap:6px 14px;font-size:16px;flex-wrap:wrap;border-bottom:1px solid var(--l)}
+header b{margin-right:auto}a{color:var(--a)}header a{text-decoration:none}h1{font-size:32px;line-height:1.2}h2{font-size:22px;margin-top:32px}
+.s{color:var(--s);font-size:15px}.lista{list-style:none;padding:0}.lista li{padding:16px 0;border-bottom:1px solid var(--l)}.lista a{font-weight:600;font-size:20px;text-decoration:none}
+footer{border-top:1px solid var(--l);color:var(--s);font-size:15px;display:flex;gap:16px;flex-wrap:wrap}
